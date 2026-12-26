@@ -9,6 +9,7 @@ const lightbox = GLightbox({
 
 const gallery = document.querySelector('.gallery');
 const loader = document.querySelector('.loader');
+const LoadMore = document.querySelector('.btn-load-more');
 
 export const createGallery = images => {
   const markup = images
