@@ -17,7 +17,7 @@ const LoadMore = document.querySelector('.btn-load-more');
 let currentQuery;
 let page = 1;
 
-form.addEventListener('submit', event => {
+form.addEventListener('submit', async event => {
   event.preventDefault();
 
   const formData = new FormData(event.target);
@@ -27,37 +27,59 @@ form.addEventListener('submit', event => {
     iziToast.warning({
       title: 'Warning',
       message: 'Please enter a search query!',
+      position: 'topRight',
     });
     return;
   }
 
+  currentQuery = query;
+  page = 1;
   clearGallery();
-  showLoader();
 
-  getImagesByQuery(query)
-    .then(data => {
-      if (data.hits.length === 0) {
-        iziToast.error({
-          title: 'Error',
-          message:
-            'Sorry, there are no images matching your search query. Please try again!',
-        });
-        return;
-      }
-
-      createGallery(data.hits);
-    })
-    .catch(() => {
-      iziToast.error({
-        title: 'Error',
-        message: 'Something went wrong. Please try again later!',
-      });
-    })
-    .finally(() => {
-      hideLoader();
-    });
-
+  await fetchAndRenderImages();
   form.reset();
 });
 
-LoadMore.addEventListener('click', event => {});
+LoadMore.addEventListener('click', async () => {
+  page += 1;
+  await fetchAndRenderImages();
+});
+
+async function fetchAndRenderImages() {
+  showLoader();
+  hideLoadMoreButton();
+
+  try {
+    const data = await getImagesByQuery(searchQuery, page);
+
+    if (data.hits.length === 0) {
+      iziToast.error({
+        message:
+          'Sorry, there are no images matching your search query. Please try again!',
+        position: 'topRight',
+      });
+      return;
+    }
+
+    createGallery(data.hits);
+
+    const totalPages = Math.ceil(data.totalHits / perPage);
+
+    if (page < totalPages) {
+      showLoadMoreButton();
+    } else {
+      hideLoadMoreButton();
+      iziToast.info({
+        message: "We're sorry, but you've reached the end of search results.",
+        position: 'topRight',
+      });
+    }
+  } catch (error) {
+    iziToast.error({
+      message: 'Something went wrong. Please try again later!',
+      position: 'topRight',
+    });
+  } finally {
+    hideLoader();
+  }
+}
