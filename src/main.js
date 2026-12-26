@@ -12,10 +12,11 @@ import {
 
 const form = document.querySelector('.form');
 const gallery = document.querySelector('.gallery');
-const LoadMore = document.querySelector('.btn-load-more');
+const loadMoreBtn = document.querySelector('.btn-load-more');
 
-let currentQuery;
+let currentQuery = '';
 let page = 1;
+const perPage = 15;
 
 form.addEventListener('submit', async event => {
   event.preventDefault();
@@ -40,17 +41,30 @@ form.addEventListener('submit', async event => {
   form.reset();
 });
 
-LoadMore.addEventListener('click', async () => {
+loadMoreBtn.addEventListener('click', async () => {
   page += 1;
   await fetchAndRenderImages();
+  scrollPage();
 });
+
+function scrollPage() {
+  const galleryItem = document.querySelector('.gallery-item');
+  if (!galleryItem) return;
+
+  const cardHeight = galleryItem.getBoundingClientRect().height;
+
+  window.scrollBy({
+    top: cardHeight * 2,
+    behavior: 'smooth',
+  });
+}
 
 async function fetchAndRenderImages() {
   showLoader();
   hideLoadMoreButton();
 
   try {
-    const data = await getImagesByQuery(searchQuery, page);
+    const data = await getImagesByQuery(currentQuery, page);
 
     if (data.hits.length === 0) {
       iziToast.error({
