@@ -11,6 +11,11 @@ import {
 } from './js/render-functions';
 
 const form = document.querySelector('.form');
+const gallery = document.querySelector('.gallery');
+const LoadMore = document.querySelector('.btn-load-more');
+
+let currentQuery;
+let page = 1;
 
 form.addEventListener('submit', event => {
   event.preventDefault();
@@ -54,3 +59,5 @@ form.addEventListener('submit', event => {
 
   form.reset();
 });
+
+LoadMore.addEventListener('click', event => {});
