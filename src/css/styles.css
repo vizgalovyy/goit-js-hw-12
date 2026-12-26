@@ -137,8 +137,32 @@ button {
   }
 }
 
-.loader.is-hidden {
-  display: none;
+.btn-load-more {
+  display: block;
+  margin: 32px auto 0;
+
+  padding: 8px 16px;
+  min-width: 125px;
+  height: 40px;
+
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+
+  background-color: #4e75ff;
+  border-radius: 8px;
+}
+
+.btn-load-more:hover,
+.btn-load-more:focus {
+  background-color: #6c8cff;
+}
+
+.loader {
+  margin: 24px auto;
 }
 
 .is-hidden {
